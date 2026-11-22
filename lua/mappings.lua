@@ -181,12 +181,18 @@ map("n", "<leader><tab>d", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 map("n", "<leader><tab>[", "<cmd>tabprevious<cr>", { desc = "Previous Tab" })
 
 -- lua: run current file / selection
+local function lua_run_key(buf)
+  map({ "n", "x" }, "<localleader>r", function() Snacks.debug.run() end, { buffer = buf, desc = "Run Lua" })
+end
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "lua",
-  callback = function(ev)
-    map({ "n", "x" }, "<localleader>r", function() Snacks.debug.run() end, { buffer = ev.buf, desc = "Run Lua" })
-  end,
+  callback = function(ev) lua_run_key(ev.buf) end,
 })
+-- mappings.lua runs deferred, so FileType already fired for files opened from
+-- the command line (`nvim foo.lua`): cover those too
+for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+  if vim.bo[buf].filetype == "lua" then lua_run_key(buf) end
+end
 
 -- LSP keymaps (buffer-local, set when a server attaches) -- same as LazyVim w/ snacks picker
 local function lsp_keys(buf, client)
