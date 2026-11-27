@@ -11,11 +11,52 @@ local M = {}
 M.base46 = {
   -- try: onedark, radium, catppuccin, rxyhn, chadracula, gruvchad, everforest,
   -- rosepine, tokyonight, nord, kanagawa ...  (live preview: <leader>uC)
-  theme = "nord",
+  theme = "solarized_light",
   transparency = false, -- README screenshots are all opaque
-  theme_toggle = { "nord", "one_light" },
+  theme_toggle = { "solarized_light", "one_light" },
   -- theme colors for the LazyVim-style plugins (see lua/plugins/lazyvim.lua)
   integrations = { "snacks", "flash", "trouble", "todo", "grug_far" },
+
+  -- solarized_light, but actually readable: saturated colors that are dark
+  -- enough for the cream bg, every kind of token gets its own hue.
+  -- only touches solarized_light, other themes stay stock. delete to undo.
+  changed_themes = {
+    solarized_light = {
+      base_16 = {
+        base05 = "#3b2f26", -- text, variables, operators: dark sepia (was #657b83)
+        base08 = "#00796b", -- params, struct fields: teal instead of error-red (was #dc322f)
+        base09 = "#7b2fd0", -- numbers, constants: purple (was #cb4b16)
+        base0A = "#b35900", -- types: orange (was #b58900)
+        base0B = "#2e7d00", -- strings: green (was #859900)
+        base0C = "#a0179b", -- escapes, regex, #include/#define: magenta (was #2aa198)
+        base0D = "#0a5fc2", -- functions: blue (was #268bd2)
+        base0E = "#c0261f", -- keywords, if/while/for: red, opposite of the blue functions (was #6c71c4)
+        base0F = "#5a4636", -- brackets, commas, semicolons: plain, not magenta (was #d33682)
+      },
+      base_30 = {
+        grey_fg = "#8a7a5e", -- comments (was #b6a99b, barely visible)
+      },
+    },
+  },
+
+  -- works with any theme: color names come from whatever theme is active
+  hl_override = {
+    -- keywords bold, so the structure shows before you even read the colors
+    ["@keyword"] = { bold = true },
+    ["@keyword.return"] = { bold = true },
+    ["@keyword.conditional"] = { bold = true },
+    ["@keyword.function"] = { bold = true },
+    ["@keyword.repeat"] = { fg = "base0E", bold = true }, -- loops = keywords, not type-colored
+    ["@keyword.storage"] = { bold = true },
+    -- preprocessor gets its own color instead of borrowing types/functions
+    ["@keyword.directive"] = { fg = "base0C" },
+    ["@keyword.directive.define"] = { fg = "base0C" },
+    Include = { fg = "base0C" },
+    PreProc = { fg = "base0C" },
+    -- comments italic
+    ["@comment"] = { italic = true },
+    Comment = { italic = true },
+  },
 }
 
 M.ui = {
