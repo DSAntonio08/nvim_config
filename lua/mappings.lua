@@ -145,6 +145,13 @@ Snacks.toggle.profiler_highlights():map("<leader>dph")
 Snacks.toggle.inlay_hints():map("<leader>uh")
 -- dark/light: NvChad themes ignore 'background', so toggle tokyonight <-> one_light instead
 map("n", "<leader>ub", function() require("base46").toggle_theme() end, { desc = "Toggle Dark/Light Theme" })
+-- transparent bg (shows Ghostty's background-opacity/blur). base46 writes the
+-- new value back into chadrc.lua, so it sticks across restarts
+Snacks.toggle({
+  name = "Transparency",
+  get = function() return require("nvconfig").base46.transparency end,
+  set = function() require("base46").toggle_transparency() end,
+}):map("<leader>uB")
 -- indent guides: NvChad uses indent-blankline instead of snacks.indent
 Snacks.toggle({
   name = "Indent Guides",

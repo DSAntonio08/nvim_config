@@ -28,13 +28,49 @@ local function sync_term_bg()
   local bg = normal_bg()
   if bg then
     term_send(string.format("\027]11;#%06x\027\\", bg))
+    return
+  end
+  -- transparent mode: Normal has no bg, so use the theme's bg directly.
+  -- Ghostty still applies background-opacity to it, it just gets the theme tint
+  local ok, base30 = pcall(require("base46").get_theme_tb, "base_30")
+  if ok and base30 and base30.black then
+    term_send("\027]11;" .. base30.black .. "\027\\")
   end
 end
 
+-- base46's transparency (glassy.lua) skips the snacks picker/explorer, so they
+-- stayed a solid darker_black box. Clear their bg too and give the borders the
+-- theme's grey, like glassy does for Telescope. Titles and cursorline stay.
+local function glassy_snacks()
+  if not require("nvconfig").base46.transparency then return end
+  local base30 = require("base46").get_theme_tb "base_30"
+  local function clear(name, extra)
+    local hl = vim.api.nvim_get_hl(0, { name = name })
+    hl.bg = nil
+    vim.api.nvim_set_hl(0, name, vim.tbl_extend("force", hl, extra or {}))
+  end
+  for _, name in ipairs { "SnacksPicker", "SnacksPickerInput", "SnacksPickerPrompt", "SnacksPickerTotals" } do
+    clear(name)
+  end
+  clear("SnacksPickerBorder", { fg = base30.grey })
+  clear("SnacksPickerInputBorder", { fg = base30.grey })
+end
+
+local function on_theme()
+  glassy_snacks()
+  -- theme picker (<leader>th/uC): its default border = false look uses volt's
+  -- solid ExDarkBg, and volt resets those groups on every open/preview, so
+  -- clearing them doesn't stick. border = true draws on plain Normal (cleared
+  -- by glassy) with a thin border. The picker reads this on each open.
+  local nvconfig = require "nvconfig"
+  nvconfig.themepicker.border = nvconfig.base46.transparency
+  sync_term_bg()
+end
+
 local group = vim.api.nvim_create_augroup("SyncTermBg", { clear = true })
-vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, { group = group, callback = sync_term_bg })
--- base46 (NvChad themes / <leader>uC picker) fires this instead of ColorScheme
-vim.api.nvim_create_autocmd("User", { group = group, pattern = "NvThemeReload", callback = sync_term_bg })
+vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, { group = group, callback = on_theme })
+-- base46 (NvChad themes / <leader>uC picker / <leader>uB) fires this instead of ColorScheme
+vim.api.nvim_create_autocmd("User", { group = group, pattern = "NvThemeReload", callback = on_theme })
 vim.api.nvim_create_autocmd({ "UILeave", "VimSuspend" }, {
   group = group,
   callback = function() term_send "\027]111\027\\" end,

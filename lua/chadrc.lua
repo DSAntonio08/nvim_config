@@ -11,9 +11,9 @@ local M = {}
 M.base46 = {
   -- try: onedark, radium, catppuccin, rxyhn, chadracula, gruvchad, everforest,
   -- rosepine, tokyonight, nord, kanagawa ...  (live preview: <leader>uC)
-  theme = "solarized_light",
-  transparency = false, -- README screenshots are all opaque
-  theme_toggle = { "solarized_light", "one_light" },
+  theme = "catppuccin",
+  transparency = true, -- see-through to Ghostty's blur, toggle with <leader>uB
+  theme_toggle = { "catppuccin", "one_light" },
   -- theme colors for the LazyVim-style plugins (see lua/plugins/lazyvim.lua)
   integrations = { "snacks", "flash", "trouble", "todo", "grug_far" },
 
