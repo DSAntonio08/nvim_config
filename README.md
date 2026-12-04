@@ -19,7 +19,8 @@ git clone https://github.com/DSAntonio08/nvim_config.git ~/.config/nvim
 
 Works on macOS (Homebrew), Debian/Ubuntu, Fedora and Arch. It installs
 neovim (>= 0.11), ripgrep, fd, lazygit, node, python, clangd/clang-format
-and a Nerd Font, then the plugins and any missing language servers/formatters
+a Nerd Font and TeX Live + latexmk + evince for LaTeX (several GB, skip it
+with `--no-tex`), then the plugins and any missing language servers/formatters
 (through Mason). Safe to run again.
 
 ```
@@ -34,12 +35,13 @@ and a Nerd Font, then the plugins and any missing language servers/formatters
     ├── autocmds.lua      autocommands (syncs Ghostty's bg/titlebar to the theme)
     ├── configs/
     │   ├── lazy.lua        lazy.nvim settings
-    │   ├── lspconfig.lua   language servers: clangd, lua_ls, pyright, rust_analyzer, ts_ls
+    │   ├── lspconfig.lua   language servers: clangd, lua_ls, pyright, rust_analyzer, texlab, ts_ls
     │   └── conform.lua     formatters per language
     ├── plugins/          every file here is loaded by lazy.nvim
     │   ├── init.lua        LSP, formatter, LuaSnip, treesitter
     │   ├── lazyvim.lua     snacks, flash, trouble, which-key, gitsigns, persistence, grug-far ...
-    │   └── platformio.lua  :PIO commands + auto compile_commands.json for clangd
+    │   ├── platformio.lua  :PIO commands + auto compile_commands.json for clangd
+    │   └── tex.lua         LaTeX: VimTeX + latexmk, PDF preview in evince/browser
     └── snippets/html.lua own snippets
 ```
 
@@ -60,6 +62,9 @@ and a Nerd Font, then the plugins and any missing language servers/formatters
 - Formatting is manual only: `Alt+Shift+F`, never on save.
 - clangd is allowed to query PlatformIO toolchains (`--query-driver`) so it
   finds headers like `avr/*.h`.
+- LaTeX: in a `.tex` file press `\ll`. It compiles on every save and opens the
+  PDF in evince, which reloads by itself (system PDF viewer if there's no evince).
+  `\lb` opens the PDF in Firefox, `\le` shows errors, `\ll` again stops.
 - Backup of the earlier tokyonight/transparent setup: `~/Documents/nvChad_attempt1`
 
 Based on the [NvChad starter](https://github.com/NvChad/starter).

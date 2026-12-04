@@ -19,6 +19,7 @@ local servers = {
   "lua_ls",
   "pyright",
   "rust_analyzer",
+  "texlab", -- LaTeX: \ref/\cite/command completion + diagnostics (compiling is VimTeX's job)
   "ts_ls",
 }
 vim.lsp.enable(servers)

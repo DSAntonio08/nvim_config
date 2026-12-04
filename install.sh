@@ -10,6 +10,7 @@
 #
 #   --dry-run   only print what would run
 #   --no-font   skip the Nerd Font
+#   --no-tex    skip LaTeX (TeX Live + latexmk + evince, several GB)
 set -euo pipefail
 
 NVIM_MIN="0.11.0"
@@ -20,6 +21,7 @@ MASON_PKGS=(
   "pyright:pyright-langserver"
   "typescript-language-server:typescript-language-server"
   "rust-analyzer:rust-analyzer"
+  "texlab:texlab"
   "stylua:stylua"
   "black:black"
   "prettier:prettier"
@@ -28,11 +30,13 @@ MASON_PKGS=(
 
 DRY_RUN=0
 WANT_FONT=1
+WANT_TEX=1
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
     --no-font) WANT_FONT=0 ;;
-    -h | --help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --no-tex) WANT_TEX=0 ;;
+    -h | --help) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $arg" >&2; exit 1 ;;
   esac
 done
@@ -229,6 +233,28 @@ if [ "$WANT_FONT" = 1 ]; then
   warn "set your terminal font to \"JetBrainsMono Nerd Font\" (Ghostty already has the icons built in)"
 fi
 
+# --- LaTeX (TeX Live + latexmk for VimTeX, evince as the PDF viewer) ------------------
+
+if [ "$WANT_TEX" = 1 ]; then
+  step "LaTeX (TeX Live + latexmk)"
+  if has latexmk; then
+    ok "latexmk already installed"
+  else
+    case "$PM" in
+      brew) run brew install --cask mactex-no-gui ;; # PDFs open in Preview, no evince on macOS
+      apt) run $SUDO apt-get install -y texlive-latex-extra texlive-fonts-recommended latexmk evince ;;
+      dnf) run $SUDO dnf install -y texlive-scheme-medium latexmk evince ;;
+      pacman) run $SUDO pacman -S --needed --noconfirm texlive-latexextra texlive-fontsrecommended texlive-binextra evince ;;
+      emerge)
+        warn "compiling TeX Live takes a while (skip it with --no-tex)"
+        atoms=(app-text/texlive dev-tex/latexmk)
+        has evince || atoms+=(app-text/evince)
+        run $SUDO emerge --ask=n --noreplace "${atoms[@]}"
+        ;;
+    esac
+  fi
+fi
+
 # --- plugins ----------------------------------------------------------------------------
 
 step "Installing plugins (versions from lazy-lock.json)"
@@ -256,6 +282,7 @@ fi
 
 step "Done"
 has rustfmt || warn "rustfmt missing (only for formatting rust): install rustup, https://rustup.rs"
+has latexmk || warn "latexmk missing (only for LaTeX): run this script without --no-tex, or open a new shell if it was just installed"
 has pio || warn "pio missing (only for PlatformIO projects): brew install platformio / pipx install platformio"
 case ":$ORIG_PATH:" in
   *":$LOCAL_BIN:"*) ;;
