@@ -28,7 +28,8 @@ return {
           end
           vim.notify("PlatformIO: compile_commands.json ready", vim.log.levels.INFO)
           if #vim.lsp.get_clients({ name = "clangd" }) > 0 then
-            vim.cmd("lsp restart clangd")
+            -- :lsp is nvim 0.12+, on 0.11 nvim-lspconfig provides :LspRestart
+            vim.cmd(vim.fn.exists(":lsp") == 2 and "lsp restart clangd" or "LspRestart clangd")
           end
         end)
       end)

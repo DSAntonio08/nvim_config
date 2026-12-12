@@ -10,7 +10,7 @@
 return {
   "lervag/vimtex",
   -- master needs neovim >= 0.12.4; Gentoo still ships 0.11. Drop this once nvim is updated.
-  version = vim.fn.has "nvim-0.12.4" == 1 and false or "v2.18",
+  version = vim.fn.has "nvim-0.12.4" == 0 and "v2.18" or false,
   lazy = false, -- VimTeX's docs ask for this: it sets up its own filetype autocmds
   init = function()
     vim.g.tex_flavor = "latex" -- empty/new .tex files are LaTeX, not plain TeX
