@@ -255,4 +255,12 @@ for _, client in ipairs(vim.lsp.get_clients()) do
     lsp_keys(buf, client)
   end
 end
+
+-- keep <Up>/<Down> on command history even while the cmdline popup is open
+map("c", "<Up>", function()
+  return vim.fn.wildmenumode() == 1 and "<C-e><Up>" or "<Up>"
+end, { expr = true, desc = "Cmdline History Prev" })
+map("c", "<Down>", function()
+  return vim.fn.wildmenumode() == 1 and "<C-e><Down>" or "<Down>"
+end, { expr = true, desc = "Cmdline History Next" })
 -- stylua: ignore end

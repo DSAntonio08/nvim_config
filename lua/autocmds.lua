@@ -76,3 +76,14 @@ vim.api.nvim_create_autocmd({ "UILeave", "VimSuspend" }, {
   callback = function() term_send "\027]111\027\\" end,
 })
 vim.api.nvim_create_autocmd("VimResume", { group = group, callback = sync_term_bg })
+
+-- show : command suggestions automatically while typing (requires nvim 0.12+)
+vim.api.nvim_create_autocmd("CmdlineChanged", {
+  group = vim.api.nvim_create_augroup("CmdlineAutocomplete", { clear = true }),
+  pattern = ":",
+  callback = function()
+    if vim.fn.getcmdline() ~= "" then
+      vim.fn.wildtrigger()
+    end
+  end,
+})
