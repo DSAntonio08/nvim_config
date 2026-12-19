@@ -266,10 +266,27 @@ run nvim --headless "+lua require('base46').load_all_highlights()" +qa
 # --- language servers / formatters --------------------------------------------------------
 
 step "Language servers + formatters"
+# rustup puts a proxy shim at ~/.cargo/bin/rust-analyzer even when the component
+# isn't installed, and rust-analyzer needs rust-src for stdlib completions.
+if has rustup; then
+  rust_installed="$(rustup component list --installed 2>/dev/null || true)"
+  rust_missing=()
+  for comp in rust-analyzer rust-src; do
+    if ! printf '%s\n' "$rust_installed" | grep -q "^${comp}"; then
+      rust_missing+=("$comp")
+    fi
+  done
+  if [ "${#rust_missing[@]}" -gt 0 ]; then
+    echo "  installing rustup components: ${rust_missing[*]}"
+    run rustup component add "${rust_missing[@]}"
+  fi
+fi
+
 missing=()
 for entry in "${MASON_PKGS[@]}"; do
   pkg="${entry%%:*}" bin="${entry##*:}"
-  if has "$bin"; then ok "$bin (already on PATH)"
+  if has "$bin" && { [ "$bin" != "rust-analyzer" ] || "$bin" --version >/dev/null 2>&1; }; then
+    ok "$bin (already on PATH)"
   elif [ -x "$MASON_BIN/$bin" ]; then ok "$bin (already in Mason)"
   else missing+=("$pkg"); fi
 done
