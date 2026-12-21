@@ -9,11 +9,11 @@
 local M = {}
 
 M.base46 = {
-  -- try: onedark, radium, catppuccin, rxyhn, chadracula, gruvchad, everforest,
-  -- rosepine, tokyonight, nord, kanagawa ...  (live preview: <leader>uC)
-  theme = "chiaroscuro",
-  transparency = false, -- see-through to Ghostty's blur, toggle with <leader>uB
-  theme_toggle = { "chiaroscuro", "one_light" },
+  -- try: onedark, radium, catppuccin, chiaroscuro, rxyhn, chadracula, gruvchad,
+  -- everforest, rosepine, tokyonight, nord, kanagawa ...  (live preview: <leader>uC)
+  theme = "catppuccin",
+  transparency = true, -- see-through to Ghostty's blur, toggle with <leader>uB
+  theme_toggle = { "catppuccin", "one_light" },
   -- theme colors for the LazyVim-style plugins (see lua/plugins/lazyvim.lua)
   integrations = { "snacks", "flash", "trouble", "todo", "grug_far" },
 

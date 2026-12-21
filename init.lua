@@ -26,6 +26,36 @@ require("lazy").setup({
   { import = "plugins" },
 }, lazy_config)
 
+-- rebuild base46 cache automatically if missing or if chadrc / active custom theme changed
+do
+  local cfg_lua = vim.fn.stdpath "config" .. "/lua/"
+  local function read_file(path)
+    local f = io.open(path, "rb")
+    if not f then
+      return ""
+    end
+    local data = f:read "*a"
+    f:close()
+    return data
+  end
+
+  local chadrc = require "chadrc"
+  local theme = chadrc.base46 and chadrc.base46.theme or ""
+  local cur_stamp = vim.fn.sha256(
+    read_file(cfg_lua .. "chadrc.lua") .. "\0" .. read_file(cfg_lua .. "themes/" .. theme .. ".lua")
+  )
+  local stamp_file = vim.g.base46_cache .. ".stamp"
+
+  if not vim.uv.fs_stat(vim.g.base46_cache .. "defaults") or read_file(stamp_file) ~= cur_stamp then
+    require("base46").compile()
+    local f = io.open(stamp_file, "wb")
+    if f then
+      f:write(cur_stamp)
+      f:close()
+    end
+  end
+end
+
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 -- Special/Function/Title/... : the start screen links to these. NvChad only

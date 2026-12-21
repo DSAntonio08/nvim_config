@@ -54,7 +54,7 @@ M.base_30 = {
 M.base_16 = {
   base00 = "#12100c", -- espresso-black canvas
   base01 = "#1c1914", -- dark umber surface
-  base02 = "#2c251d", -- visual selection (exact Ghostty selection-bg)
+  base02 = "#4a3e2e", -- visual selection (warm umber, ~1.83:1 vs bg, 5.37:1 fg)
   base03 = "#5c5449", -- dim stone (NonText, SpecialKey)
   base04 = "#857a6b", -- weathered stone
   base05 = "#cbb898", -- antique parchment (Normal fg, variables)
@@ -73,19 +73,19 @@ M.base_16 = {
 M.polish_hl = {
   defaults = {
     Comment = { fg = M.base_30.grey_fg, italic = true },
-    LineNr = { fg = M.base_30.grey },
+    LineNr = { fg = M.base_30.grey_fg2 }, -- weathered stone (4.52:1 vs bg)
     CursorLineNr = { fg = M.base_30.white, bold = true },
     CursorLine = { bg = M.base_30.black2 },
     FloatBorder = { fg = M.base_30.grey },
     FloatTitle = { fg = M.base_30.white, bg = M.base_30.one_bg, bold = true },
     Directory = { fg = M.base_30.yellow },
     Title = { fg = M.base_30.white, bold = true },
+    Macro = { fg = M.base_16.base0C },
     NonText = { fg = "#40392f" },
     SpecialKey = { fg = M.base_16.base03 },
     MatchWord = { bg = M.base_30.one_bg3, fg = M.base_30.white, bold = true },
     Search = { fg = M.base_30.black, bg = M.base_30.yellow },
     IncSearch = { fg = M.base_30.black, bg = M.base_30.orange },
-    CurSearch = { fg = M.base_30.black, bg = M.base_30.white, bold = true },
     Substitute = { fg = M.base_30.black, bg = M.base_30.yellow },
     WarningMsg = { fg = M.base_30.yellow },
     ModeMsg = { fg = M.base_30.yellow },
@@ -109,7 +109,6 @@ M.polish_hl = {
     Include = { fg = M.base_16.base0C },
     Keyword = { fg = M.base_16.base0E, bold = true },
     Label = { fg = M.base_16.base0E },
-    Macro = { fg = M.base_16.base0C },
     Number = { fg = M.base_16.base09 },
     Operator = { fg = "#9c8f7e" },
     PreProc = { fg = M.base_16.base0C },
@@ -146,7 +145,6 @@ M.polish_hl = {
     ["@character"] = { fg = M.base_16.base0B },
     ["@number"] = { fg = M.base_16.base09 },
     ["@number.float"] = { fg = M.base_16.base09 },
-    ["@boolean"] = { fg = M.base_16.base09 },
 
     ["@function"] = { fg = M.base_16.base0D },
     ["@function.builtin"] = { fg = M.base_16.base06 },
@@ -164,9 +162,7 @@ M.polish_hl = {
     ["@keyword.conditional.ternary"] = { fg = M.base_16.base0E },
     ["@keyword.repeat"] = { fg = M.base_16.base0E, bold = true },
     ["@keyword.storage"] = { fg = M.base_16.base0E, bold = true },
-    ["@keyword.import"] = { fg = M.base_16.base0E, bold = true },
-    ["@keyword.type"] = { fg = M.base_16.base0E, bold = true },
-    ["@keyword.modifier"] = { fg = M.base_16.base0E, bold = true },
+    ["@keyword.import"] = { link = "@keyword" },
     ["@keyword.directive"] = { fg = M.base_16.base0C },
     ["@keyword.directive.define"] = { fg = M.base_16.base0C },
     ["@keyword.exception"] = { fg = M.base_30.red, bold = true },
@@ -174,13 +170,9 @@ M.polish_hl = {
     ["@operator"] = { fg = "#9c8f7e" },
     ["@punctuation.bracket"] = { fg = M.base_16.base0F },
     ["@punctuation.delimiter"] = { fg = M.base_16.base0F },
-    ["@punctuation.special"] = { fg = M.base_16.base0C },
 
-    ["@type"] = { fg = M.base_16.base0A },
     ["@type.builtin"] = { fg = M.base_16.base0A, italic = true },
-    ["@type.definition"] = { fg = M.base_16.base0A },
     ["@attribute"] = { fg = M.base_16.base0C },
-    ["@attribute.builtin"] = { fg = M.base_16.base0C },
     ["@tag"] = { fg = M.base_16.base0E },
     ["@tag.attribute"] = { fg = M.base_16.base09, italic = true },
     ["@tag.delimiter"] = { fg = M.base_16.base0F },
@@ -198,21 +190,6 @@ M.polish_hl = {
     ["@markup.link.label"] = { fg = M.base_30.yellow },
     ["@markup.list"] = { fg = M.base_16.base0E },
     ["@error"] = { fg = M.base_30.red },
-  },
-
-  lsp = {
-    DiagnosticUnderlineError = { undercurl = true, sp = M.base_30.red },
-    DiagnosticUnderlineWarn = { undercurl = true, sp = M.base_30.yellow },
-    DiagnosticUnderlineInfo = { undercurl = true, sp = M.base_30.blue },
-    DiagnosticUnderlineHint = { undercurl = true, sp = M.base_30.purple },
-    ["@lsp.type.struct"] = { fg = M.base_16.base0A },
-    ["@lsp.type.enum"] = { fg = M.base_16.base0A },
-    ["@lsp.type.interface"] = { fg = M.base_16.base0A },
-    ["@lsp.type.typeAlias"] = { fg = M.base_16.base0A },
-    ["@lsp.type.builtinType"] = { fg = M.base_16.base0A, italic = true },
-    ["@lsp.type.enumMember"] = { fg = M.base_16.base09 },
-    ["@lsp.type.macro"] = { fg = M.base_16.base0C },
-    ["@lsp.type.namespace"] = { fg = "#7f909c" },
   },
 
   cmp = {
@@ -245,12 +222,6 @@ M.polish_hl = {
     SnacksPickerPrompt = { fg = M.base_30.yellow },
     SnacksPickerMatch = { fg = M.base_30.white, bg = M.base_30.one_bg2, bold = true },
     SnacksPickerSelected = { fg = M.base_30.yellow, bold = true },
-    SnacksDashboardHeader = { fg = "#b59461" },
-    SnacksDashboardIcon = { fg = "#b59461" },
-    SnacksDashboardKey = { fg = M.base_30.yellow, bold = true },
-    SnacksDashboardDesc = { fg = M.base_16.base05 },
-    SnacksDashboardFooter = { fg = M.base_30.grey_fg, italic = true },
-    SnacksDashboardSpecial = { fg = M.base_30.white },
   },
 
   telescope = {
