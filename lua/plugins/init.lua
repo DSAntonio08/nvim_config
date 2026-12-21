@@ -17,10 +17,13 @@ return {
     opts = require "configs.conform",
   },
 
-  -- LSP
+  -- LSP (load on User FilePost, not BufNewFile: lazy.nvim's BufNewFile handler
+  -- replays FileType before filetypedetect runs, leaving the first new file with ft="")
   {
     "neovim/nvim-lspconfig",
-    event = { "BufReadPre", "BufNewFile" },
+    event = function()
+      return { "User FilePost" }
+    end,
     config = function()
       require "configs.lspconfig"
     end,
@@ -40,6 +43,9 @@ return {
   -- treesitter parsers for the languages you have LSPs for
   {
     "nvim-treesitter/nvim-treesitter",
+    event = function()
+      return { "User FilePost" }
+    end,
     opts = {
       ensure_installed = {
         "lua", "luadoc", "printf", "vim", "vimdoc",
